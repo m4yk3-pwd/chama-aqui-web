@@ -34,6 +34,7 @@ export const sizes = {
   sidebarWidth: 240,
   containerMaxWidth: 1200,
   logoWidth: 280,
+  logoCabecalhoWidth: 148,
   avatar: { sm: 32, md: 48, lg: 64, xl: 96 },
   icon: { sm: 16, md: 20, lg: 24, xl: 32 },
   input: { sm: 36, md: 44, lg: 52 },
