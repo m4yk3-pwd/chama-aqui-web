@@ -1,4 +1,4 @@
-import { Typography } from '@mui/material'
+import { Button, Typography } from '@mui/material'
 import { styled } from '@mui/material/styles'
 
 export const Card = styled('article')(({ theme }) => ({
@@ -68,3 +68,8 @@ export const ValorPreco = styled('strong')(({ theme }) => ({
   color: theme.palette.text.primary,
   fontWeight: theme.fontWeights.semibold,
 }))
+
+export const BotaoVerPerfil = styled(Button)({
+  flexShrink: 0,
+  whiteSpace: 'nowrap',
+}) as typeof Button

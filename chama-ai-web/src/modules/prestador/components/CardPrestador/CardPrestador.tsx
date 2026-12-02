@@ -1,4 +1,3 @@
-import { Button } from '@mui/material'
 import { Link } from 'react-router'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
 import { NotaEstrelas } from '../../../../shared/components/NotaEstrelas/NotaEstrelas'
@@ -6,6 +5,7 @@ import { formatarMoeda } from '../../../../shared/utils/formatacao'
 import { Icon } from '../../../../theme'
 import type { PrestadorResumo } from '../../types'
 import {
+  BotaoVerPerfil,
   Card,
   Categorias,
   Detalhes,
@@ -54,7 +54,7 @@ export function CardPrestador({ prestador }: CardPrestadorProps) {
             </>
           )}
         </Preco>
-        <Button
+        <BotaoVerPerfil
           size="small"
           color="secondary"
           component={Link}
@@ -62,7 +62,7 @@ export function CardPrestador({ prestador }: CardPrestadorProps) {
           aria-label={`Ver perfil de ${nomeProfissional}`}
         >
           Ver perfil
-        </Button>
+        </BotaoVerPerfil>
       </Rodape>
     </Card>
   )
