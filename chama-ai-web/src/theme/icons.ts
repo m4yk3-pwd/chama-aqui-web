@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  Eye,
+  EyeOff,
   BadgeCheck,
   Bell,
   BookOpen,
@@ -73,6 +75,8 @@ export const icons = {
   horario: Clock,
   telefone: Phone,
   mensagem: MessageCircle,
+  olho: Eye,
+  olhoFechado: EyeOff,
 
   comunidade: Users,
   comercioLocal: Store,
