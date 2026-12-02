@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router'
-import { Login } from '../../modules/auth'
+import { Cadastro, Login } from '../../modules/auth'
 import { Inicio } from '../../modules/busca'
 import { LayoutAutenticacao } from '../layouts/LayoutAutenticacao/LayoutAutenticacao'
 import { RotaVisitante } from './RotaVisitante'
@@ -13,6 +13,7 @@ export const router = createBrowserRouter([
         element: <LayoutAutenticacao />,
         children: [
           { path: '/entrar', element: <Login /> },
+          { path: '/cadastro', element: <Cadastro /> },
         ],
       },
     ],
