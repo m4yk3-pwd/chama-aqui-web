@@ -1,4 +1,4 @@
-import { IconButton } from '@mui/material'
+import { Button, IconButton } from '@mui/material'
 import { styled } from '@mui/material/styles'
 import { Link, NavLink } from 'react-router'
 
@@ -85,6 +85,12 @@ export const AcoesVisitante = styled('div')(({ theme }) => ({
   alignItems: 'center',
   gap: theme.spacing(theme.space.xs),
 }))
+
+export const BotaoCadastrar = styled(Button)(({ theme }) => ({
+  [theme.breakpoints.down('sm')]: {
+    display: 'none',
+  },
+})) as typeof Button
 
 export const Conteudo = styled('main')({
   flex: 1,

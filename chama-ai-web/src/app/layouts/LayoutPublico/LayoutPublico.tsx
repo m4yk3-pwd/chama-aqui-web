@@ -8,6 +8,7 @@ import {
   AcoesVisitante,
   AreaConta,
   BotaoBuscaMobile,
+  BotaoCadastrar,
   Cabecalho,
   Conteudo,
   ConteudoCabecalho,
@@ -51,9 +52,9 @@ export function LayoutPublico() {
                   <Button variant="text" size="small" component={Link} to="/entrar" state={origem}>
                     Entrar
                   </Button>
-                  <Button size="small" component={Link} to="/cadastro" state={origem}>
+                  <BotaoCadastrar size="small" component={Link} to="/cadastro" state={origem}>
                     Cadastrar
-                  </Button>
+                  </BotaoCadastrar>
                 </AcoesVisitante>
               ))}
           </AreaConta>
