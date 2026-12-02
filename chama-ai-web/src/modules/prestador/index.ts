@@ -1,3 +1,13 @@
-export type { DiaSemana, PrestadorResumo } from './types'
+export { DIAS_SEMANA, ROTULO_DIA_SEMANA } from './types'
+export type {
+  ContatoPrestador,
+  DiaSemana,
+  Disponibilidade,
+  FotoPrestador,
+  PerfilPrestador,
+  PrestadorResumo,
+  ServicoPrestador,
+} from './types'
+export { usePerfilPrestador } from './hooks/usePerfilPrestador'
 export { CardPrestador } from './components/CardPrestador/CardPrestador'
 export { ListaPrestadores } from './components/ListaPrestadores/ListaPrestadores'

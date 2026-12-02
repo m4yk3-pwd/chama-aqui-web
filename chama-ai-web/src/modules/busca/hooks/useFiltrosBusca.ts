@@ -1,17 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import type { DiaSemana } from '../../prestador'
+import { DIAS_SEMANA } from '../../prestador'
 import type { FiltrosBusca, OrdenacaoBusca } from '../types'
-
-export const DIAS_SEMANA: readonly DiaSemana[] = [
-  'DOMINGO',
-  'SEGUNDA',
-  'TERCA',
-  'QUARTA',
-  'QUINTA',
-  'SEXTA',
-  'SABADO',
-]
 
 export const ORDENACOES_DISPONIVEIS: readonly OrdenacaoBusca[] = ['AVALIACAO', 'PRECO', 'NOME']
 

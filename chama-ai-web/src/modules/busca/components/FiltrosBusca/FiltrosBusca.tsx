@@ -3,8 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { CampoTexto } from '../../../../shared/components/CampoTexto/CampoTexto'
 import type { Categoria } from '../../../categoria'
-import type { DiaSemana } from '../../../prestador'
-import { DIAS_SEMANA } from '../../hooks/useFiltrosBusca'
+import { DIAS_SEMANA, ROTULO_DIA_SEMANA } from '../../../prestador'
 import {
   converterPreco,
   filtrosBuscaSchema,
@@ -12,16 +11,6 @@ import {
 } from '../../schemas/filtrosBuscaSchema'
 import type { FiltrosBusca as ValoresFiltros } from '../../types'
 import { Acoes, Formulario } from './FiltrosBuscaStyles'
-
-const ROTULO_DIA: Record<DiaSemana, string> = {
-  DOMINGO: 'Domingo',
-  SEGUNDA: 'Segunda-feira',
-  TERCA: 'Terça-feira',
-  QUARTA: 'Quarta-feira',
-  QUINTA: 'Quinta-feira',
-  SEXTA: 'Sexta-feira',
-  SABADO: 'Sábado',
-}
 
 const OPCOES_NOTA = [
   { valor: '3', rotulo: '3 ou mais' },
@@ -99,7 +88,7 @@ export function FiltrosBusca({ valores, categorias, aoAplicar, aoLimpar }: Filtr
         <option value="">Qualquer dia</option>
         {DIAS_SEMANA.map((dia) => (
           <option key={dia} value={dia}>
-            {ROTULO_DIA[dia]}
+            {ROTULO_DIA_SEMANA[dia]}
           </option>
         ))}
       </CampoTexto>
