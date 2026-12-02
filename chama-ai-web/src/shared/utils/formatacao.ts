@@ -22,3 +22,9 @@ export function iniciaisDoNome(nome: string) {
   const ultima = partes.length > 1 ? partes[partes.length - 1][0] : ''
   return `${primeira}${ultima}`.toUpperCase()
 }
+
+const formatadorData = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
+
+export function formatarData(dataIso: string) {
+  return formatadorData.format(new Date(dataIso))
+}
