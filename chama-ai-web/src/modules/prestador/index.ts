@@ -11,3 +11,5 @@ export type {
 export { usePerfilPrestador } from './hooks/usePerfilPrestador'
 export { CardPrestador } from './components/CardPrestador/CardPrestador'
 export { ListaPrestadores } from './components/ListaPrestadores/ListaPrestadores'
+export { ListaContatos } from './components/ListaContatos/ListaContatos'
+export { PerfilPublico } from './pages/PerfilPublico/PerfilPublico'
