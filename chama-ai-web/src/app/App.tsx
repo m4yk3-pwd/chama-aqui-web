@@ -1,6 +1,6 @@
 import { Button, Chip, Typography } from '@mui/material'
-import { Icon } from './theme'
-import logo from './assets/brand/ChamaAqui_logo.svg'
+import { Icon } from '../theme'
+import logo from '../assets/brand/ChamaAqui_logo.svg'
 import { Highlight, Logo, Page, Row } from './AppStyles'
 
 function App() {
