@@ -11,9 +11,10 @@ const ATRASO_BUSCA_CIDADE_MS = 300
 interface SeletorCidadeProps {
   valor: CidadeSelecionada | null
   aoMudar: (cidade: CidadeSelecionada | null) => void
+  erro?: string
 }
 
-export function SeletorCidade({ valor, aoMudar }: SeletorCidadeProps) {
+export function SeletorCidade({ valor, aoMudar, erro }: SeletorCidadeProps) {
   const estados = useEstados()
   const [siglaEstado, setSiglaEstado] = useState(valor?.uf ?? '')
   const [textoCidade, setTextoCidade] = useState(valor?.nome ?? '')
@@ -73,6 +74,8 @@ export function SeletorCidade({ valor, aoMudar }: SeletorCidadeProps) {
             {...parametros}
             label="Cidade"
             placeholder={siglaEstado ? 'Digite a cidade' : 'Escolha o estado'}
+            error={!!erro}
+            helperText={erro}
           />
         )}
       />
