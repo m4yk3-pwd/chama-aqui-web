@@ -35,6 +35,7 @@ import {
   Menu,
   MessageCircle,
   PenTool,
+  Plus,
   RefreshCw,
   Phone,
   Scissors,
@@ -115,6 +116,7 @@ export const icons = {
   prestadorNaoEncontrado: UserX,
   enviarFoto: ImageUp,
   excluir: Trash2,
+  adicionar: Plus,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;

@@ -37,6 +37,7 @@ export const sizes = {
   logoCabecalhoWidth: 148,
   formularioWidth: 440,
   campoUfWidth: 96,
+  campoTipoContatoWidth: 160,
   cardPrestadorMinWidth: 260,
   cardCategoriaMinWidth: 128,
   filtrosWidth: 280,
