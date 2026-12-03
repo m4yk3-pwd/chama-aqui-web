@@ -1,4 +1,7 @@
 export type { Avaliacao } from './types'
+export type { AvaliacaoFormulario } from './schemas/avaliacaoSchema'
 export { useAvaliacoesPrestador } from './hooks/useAvaliacoesPrestador'
+export { useCriarAvaliacao } from './hooks/useCriarAvaliacao'
 export { EstrelasNota } from './components/EstrelasNota/EstrelasNota'
 export { ListaAvaliacoes } from './components/ListaAvaliacoes/ListaAvaliacoes'
+export { DialogoAvaliacao } from './components/DialogoAvaliacao/DialogoAvaliacao'
