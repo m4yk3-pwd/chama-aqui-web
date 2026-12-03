@@ -4,6 +4,7 @@ import { Inicio, ResultadosBusca } from '../../modules/busca'
 import { Favoritos } from '../../modules/favorito'
 import { PerfilPublico } from '../../modules/prestador'
 import { MeusPedidos, SolicitacoesRecebidas } from '../../modules/solicitacao'
+import { MinhaConta } from '../../modules/usuario'
 import { LayoutAutenticacao } from '../layouts/LayoutAutenticacao/LayoutAutenticacao'
 import { LayoutPublico } from '../layouts/LayoutPublico/LayoutPublico'
 import { RotaPorPerfil } from './RotaPorPerfil'
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       {
         element: <RotaPrivada />,
         children: [
+          { path: '/minha-conta', element: <MinhaConta /> },
           {
             element: <RotaPorPerfil perfis={['CLIENTE']} />,
             children: [

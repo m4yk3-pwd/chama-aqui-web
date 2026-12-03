@@ -77,6 +77,12 @@ export function MenuConta() {
             Solicitações recebidas
           </MenuItem>
         )}
+        <MenuItem component={Link} to="/minha-conta" onClick={fechar}>
+          <ListItemIcon>
+            <Icon name="perfil" size="sm" />
+          </ListItemIcon>
+          Minha conta
+        </MenuItem>
         <MenuItem onClick={aoSair}>
           <ListItemIcon>
             <Icon name="sair" size="sm" />
