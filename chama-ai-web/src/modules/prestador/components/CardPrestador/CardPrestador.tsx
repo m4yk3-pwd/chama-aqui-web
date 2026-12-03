@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
 import { NotaEstrelas } from '../../../../shared/components/NotaEstrelas/NotaEstrelas'
@@ -5,6 +6,7 @@ import { formatarMoeda } from '../../../../shared/utils/formatacao'
 import { Icon } from '../../../../theme'
 import type { PrestadorResumo } from '../../types'
 import {
+  AreaAcao,
   BotaoVerPerfil,
   Card,
   Categorias,
@@ -20,9 +22,10 @@ import {
 
 interface CardPrestadorProps {
   prestador: PrestadorResumo
+  acao?: ReactNode
 }
 
-export function CardPrestador({ prestador }: CardPrestadorProps) {
+export function CardPrestador({ prestador, acao }: CardPrestadorProps) {
   const { id, nomeProfissional, fotoUrl, cidade, notaMedia, totalAvaliacoes, categorias, menorPreco } =
     prestador
 
@@ -36,6 +39,7 @@ export function CardPrestador({ prestador }: CardPrestadorProps) {
           </Nome>
           <Categorias variant="body2">{categorias.join(' · ')}</Categorias>
         </Identificacao>
+        {acao && <AreaAcao>{acao}</AreaAcao>}
       </Topo>
       <Detalhes>
         <NotaEstrelas nota={notaMedia} totalAvaliacoes={totalAvaliacoes} />

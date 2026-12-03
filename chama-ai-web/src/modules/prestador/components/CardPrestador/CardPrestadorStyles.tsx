@@ -31,6 +31,12 @@ export const Nome = styled(Typography)(({ theme }) => ({
   overflowWrap: 'anywhere',
 })) as typeof Typography
 
+export const AreaAcao = styled('div')({
+  alignSelf: 'flex-start',
+  flexShrink: 0,
+  marginLeft: 'auto',
+})
+
 export const Categorias = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }))
