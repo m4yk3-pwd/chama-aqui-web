@@ -72,11 +72,25 @@ export const Rodape = styled('div')(({ theme }) => ({
   borderTop: `1px solid ${theme.palette.divider}`,
 }))
 
-export const SeloAvaliado = styled(Typography)(({ theme }) => ({
+export const ContatoCliente = styled('ul')(({ theme }) => ({
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: theme.spacing(theme.space.xs, theme.space.md),
+}))
+
+export const LinkContato = styled('a')(({ theme }) => ({
+  ...theme.typography.body2,
   display: 'inline-flex',
   alignItems: 'center',
   gap: theme.spacing(theme.space.xxs),
-  marginRight: 'auto',
-  color: theme.palette.success.main,
-  fontWeight: theme.fontWeights.semibold,
+  color: theme.palette.secondary.main,
+  fontWeight: theme.fontWeights.medium,
+  textDecoration: 'none',
+  overflowWrap: 'anywhere',
+  '&:hover, &:focus-visible': {
+    textDecoration: 'underline',
+  },
 }))

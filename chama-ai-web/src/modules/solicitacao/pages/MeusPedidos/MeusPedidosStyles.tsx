@@ -18,20 +18,6 @@ export const Titulo = styled(Typography)(({ theme }) => ({
   color: theme.palette.secondary.main,
 })) as typeof Typography
 
-export const AreaAbas = styled('div')(({ theme }) => ({
-  borderBottom: `1px solid ${theme.palette.divider}`,
-}))
-
-export const PainelAba = styled('section', {
-  shouldForwardProp: (propriedade) => propriedade !== 'carregando',
-})<{ carregando: boolean }>(({ theme, carregando }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(theme.space.md),
-  opacity: carregando ? theme.palette.action.disabledOpacity : 1,
-  transition: theme.transitions.create('opacity'),
-}))
-
 export const Lista = styled('ul')(({ theme }) => ({
   listStyle: 'none',
   margin: 0,
@@ -39,4 +25,13 @@ export const Lista = styled('ul')(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(theme.space.sm),
+}))
+
+export const SeloAvaliado = styled(Typography)(({ theme }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: theme.spacing(theme.space.xxs),
+  marginRight: 'auto',
+  color: theme.palette.success.main,
+  fontWeight: theme.fontWeights.semibold,
 }))

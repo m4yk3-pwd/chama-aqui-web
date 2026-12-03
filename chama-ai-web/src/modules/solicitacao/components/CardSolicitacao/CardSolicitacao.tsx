@@ -1,26 +1,29 @@
-import { Button } from '@mui/material'
+import type { ReactNode } from 'react'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
-import { formatarData } from '../../../../shared/utils/formatacao'
+import { formatarData, formatarTelefone } from '../../../../shared/utils/formatacao'
 import { Icon } from '../../../../theme'
 import type { Solicitacao } from '../../types'
 import { ChipStatusSolicitacao } from '../ChipStatusSolicitacao/ChipStatusSolicitacao'
 import {
   Card,
+  ContatoCliente,
   Descricao,
   Identificacao,
+  LinkContato,
   LinkPrestador,
   Observacao,
   Rodape,
-  SeloAvaliado,
   Subtitulo,
   Titulo,
   Topo,
 } from './CardSolicitacaoStyles'
 
+type Perspectiva = 'cliente' | 'prestador'
+
 interface CardSolicitacaoProps {
   solicitacao: Solicitacao
-  aoCancelar: () => void
-  aoAvaliar: () => void
+  perspectiva: Perspectiva
+  acoes?: ReactNode
 }
 
 function descreverDesfecho(solicitacao: Solicitacao) {
@@ -34,20 +37,26 @@ function descreverDesfecho(solicitacao: Solicitacao) {
   return null
 }
 
-export function CardSolicitacao({ solicitacao, aoCancelar, aoAvaliar }: CardSolicitacaoProps) {
+export function CardSolicitacao({ solicitacao, perspectiva, acoes }: CardSolicitacaoProps) {
   const titulo = solicitacao.servicoTitulo ?? solicitacao.categoriaNome ?? 'Serviço a combinar'
   const desfecho = descreverDesfecho(solicitacao)
+  const visaoDoCliente = perspectiva === 'cliente'
+  const nomeDaOutraParte = visaoDoCliente ? solicitacao.prestadorNome : solicitacao.clienteNome
 
   return (
     <Card>
       <Topo>
-        <AvatarIniciais nome={solicitacao.prestadorNome} fotoUrl={null} />
+        <AvatarIniciais nome={nomeDaOutraParte} fotoUrl={null} />
         <Identificacao>
           <Titulo variant="h5" component="h3">
             {titulo}
           </Titulo>
           <Subtitulo variant="body2">
-            <LinkPrestador to={`/prestadores/${solicitacao.prestadorId}`}>{solicitacao.prestadorNome}</LinkPrestador>
+            {visaoDoCliente ? (
+              <LinkPrestador to={`/prestadores/${solicitacao.prestadorId}`}>{solicitacao.prestadorNome}</LinkPrestador>
+            ) : (
+              solicitacao.clienteNome
+            )}
             {' · '}solicitado em {formatarData(solicitacao.solicitadaEm)}
           </Subtitulo>
         </Identificacao>
@@ -55,30 +64,29 @@ export function CardSolicitacao({ solicitacao, aoCancelar, aoAvaliar }: CardSoli
       </Topo>
 
       <Descricao variant="body2">{solicitacao.descricao}</Descricao>
+
+      {!visaoDoCliente && (
+        <ContatoCliente aria-label={`Contato de ${solicitacao.clienteNome}`}>
+          {solicitacao.clienteTelefone && (
+            <li>
+              <LinkContato href={`tel:${solicitacao.clienteTelefone}`}>
+                <Icon name="telefone" size="sm" />
+                {formatarTelefone(solicitacao.clienteTelefone)}
+              </LinkContato>
+            </li>
+          )}
+          <li>
+            <LinkContato href={`mailto:${solicitacao.clienteEmail}`}>
+              <Icon name="email" size="sm" />
+              {solicitacao.clienteEmail}
+            </LinkContato>
+          </li>
+        </ContatoCliente>
+      )}
+
       {desfecho && <Observacao variant="caption">{desfecho}</Observacao>}
 
-      {solicitacao.status === 'SOLICITADA' && (
-        <Rodape>
-          <Button variant="outlined" color="error" size="small" onClick={aoCancelar}>
-            Cancelar solicitação
-          </Button>
-        </Rodape>
-      )}
-
-      {solicitacao.status === 'CONCLUIDA' && (
-        <Rodape>
-          {solicitacao.avaliada ? (
-            <SeloAvaliado variant="body2">
-              <Icon name="checkCirculo" size="sm" />
-              Você já avaliou este serviço
-            </SeloAvaliado>
-          ) : (
-            <Button size="small" onClick={aoAvaliar} startIcon={<Icon name="avaliacao" size="sm" />}>
-              Avaliar serviço
-            </Button>
-          )}
-        </Rodape>
-      )}
+      {acoes && <Rodape>{acoes}</Rodape>}
     </Card>
   )
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, Tab, Tabs } from '@mui/material'
-import { Link, useSearchParams } from 'react-router'
+import { Button } from '@mui/material'
+import { Link } from 'react-router'
 import { interpretarErroApi } from '../../../../shared/api/erroApi'
 import { EstadoErro } from '../../../../shared/components/EstadoErro/EstadoErro'
 import { EstadoVazio } from '../../../../shared/components/EstadoVazio/EstadoVazio'
@@ -9,13 +9,16 @@ import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { useNotificacao } from '../../../../shared/hooks/useNotificacao'
 import { formatarData } from '../../../../shared/utils/formatacao'
 import { DialogoAvaliacao, useCriarAvaliacao, type AvaliacaoFormulario } from '../../../avaliacao'
+import { Icon } from '../../../../theme'
+import { AbasSolicitacoes } from '../../components/AbasSolicitacoes/AbasSolicitacoes'
 import { CardSolicitacao } from '../../components/CardSolicitacao/CardSolicitacao'
 import { DialogoCancelamento } from '../../components/DialogoCancelamento/DialogoCancelamento'
+import { useAbaPaginada } from '../../hooks/useAbaPaginada'
 import { useCancelarSolicitacao } from '../../hooks/useCancelarSolicitacao'
 import { useSolicitacoesEnviadas } from '../../hooks/useSolicitacoesEnviadas'
 import type { CancelamentoFormulario } from '../../schemas/cancelamentoSchema'
 import type { Solicitacao, StatusSolicitacao } from '../../types'
-import { AreaAbas, Lista, Pagina, PainelAba, Titulo } from './MeusPedidosStyles'
+import { Lista, Pagina, SeloAvaliado, Titulo } from './MeusPedidosStyles'
 
 const ABAS = [
   {
@@ -49,8 +52,6 @@ const ABAS = [
   vazio: { titulo: string; descricao: string | undefined }
 }[]
 
-type ValorAba = (typeof ABAS)[number]['valor']
-
 const STATUS_CONFLITO = 409
 
 interface DialogoAtivo {
@@ -63,29 +64,14 @@ function fecharDialogo(atual: DialogoAtivo | null) {
 }
 
 export function MeusPedidos() {
-  const [parametros, setParametros] = useSearchParams()
   const { notificar } = useNotificacao()
   const [cancelamento, setCancelamento] = useState<DialogoAtivo | null>(null)
   const [avaliacao, setAvaliacao] = useState<DialogoAtivo | null>(null)
   const cancelar = useCancelarSolicitacao()
   const criarAvaliacao = useCriarAvaliacao()
 
-  const aba = ABAS.find((opcao) => opcao.valor === parametros.get('aba')) ?? ABAS[0]
-  const pagina = Math.max(0, Math.floor(Number(parametros.get('pagina')) || 1) - 1)
+  const { aba, pagina, mudarAba, mudarPagina } = useAbaPaginada(ABAS)
   const solicitacoes = useSolicitacoesEnviadas(aba.status, pagina)
-
-  const mudarAba = (valor: ValorAba) => setParametros(valor === ABAS[0].valor ? {} : { aba: valor })
-
-  const mudarPagina = (novaPagina: number) => {
-    const novosParametros = new URLSearchParams(parametros)
-    if (novaPagina > 0) {
-      novosParametros.set('pagina', String(novaPagina + 1))
-    } else {
-      novosParametros.delete('pagina')
-    }
-    setParametros(novosParametros)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
 
   const confirmarCancelamento = async ({ motivo }: CancelamentoFormulario) => {
     if (!cancelamento) {
@@ -115,6 +101,38 @@ export function MeusPedidos() {
       notificar({ mensagem: erroApi.mensagem, tipo: 'informacao' })
     }
     setAvaliacao(fecharDialogo)
+  }
+
+  const acoesDaSolicitacao = (solicitacao: Solicitacao) => {
+    if (solicitacao.status === 'SOLICITADA') {
+      return (
+        <Button
+          variant="outlined"
+          color="error"
+          size="small"
+          onClick={() => setCancelamento({ solicitacao, aberto: true })}
+        >
+          Cancelar solicitação
+        </Button>
+      )
+    }
+    if (solicitacao.status === 'CONCLUIDA') {
+      return solicitacao.avaliada ? (
+        <SeloAvaliado variant="body2">
+          <Icon name="checkCirculo" size="sm" />
+          Você já avaliou este serviço
+        </SeloAvaliado>
+      ) : (
+        <Button
+          size="small"
+          onClick={() => setAvaliacao({ solicitacao, aberto: true })}
+          startIcon={<Icon name="avaliacao" size="sm" />}
+        >
+          Avaliar serviço
+        </Button>
+      )
+    }
+    return null
   }
 
   const conteudo = () => {
@@ -150,8 +168,8 @@ export function MeusPedidos() {
             <li key={solicitacao.id}>
               <CardSolicitacao
                 solicitacao={solicitacao}
-                aoCancelar={() => setCancelamento({ solicitacao, aberto: true })}
-                aoAvaliar={() => setAvaliacao({ solicitacao, aberto: true })}
+                perspectiva="cliente"
+                acoes={acoesDaSolicitacao(solicitacao)}
               />
             </li>
           ))}
@@ -171,35 +189,16 @@ export function MeusPedidos() {
         Meus pedidos
       </Titulo>
 
-      <AreaAbas>
-        <Tabs
-          value={aba.valor}
-          onChange={(_, valor: ValorAba) => mudarAba(valor)}
-          variant="scrollable"
-          allowScrollButtonsMobile
-          aria-label="Situação dos pedidos"
-        >
-          {ABAS.map((opcao) => (
-            <Tab
-              key={opcao.valor}
-              value={opcao.valor}
-              label={opcao.rotulo}
-              id={`aba-${opcao.valor}`}
-              aria-controls={`painel-${opcao.valor}`}
-            />
-          ))}
-        </Tabs>
-      </AreaAbas>
-
-      <PainelAba
-        role="tabpanel"
-        id={`painel-${aba.valor}`}
-        aria-labelledby={`aba-${aba.valor}`}
-        aria-busy={solicitacoes.isFetching}
-        carregando={solicitacoes.isPlaceholderData}
+      <AbasSolicitacoes
+        abas={ABAS}
+        valor={aba.valor}
+        rotulo="Situação dos pedidos"
+        buscando={solicitacoes.isFetching}
+        esmaecido={solicitacoes.isPlaceholderData}
+        aoMudar={mudarAba}
       >
         {conteudo()}
-      </PainelAba>
+      </AbasSolicitacoes>
 
       {cancelamento && (
         <DialogoCancelamento
