@@ -8,6 +8,7 @@ import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarr
 import { Secao } from '../../../../shared/components/Secao/Secao'
 import { useNotificacao } from '../../../../shared/hooks/useNotificacao'
 import { formatarData } from '../../../../shared/utils/formatacao'
+import { campoImagem } from '../../../../shared/utils/validacao'
 import { Icon } from '../../../../theme'
 import { useAuth } from '../../../auth'
 import { FormularioDadosConta } from '../../components/FormularioDadosConta/FormularioDadosConta'
@@ -19,7 +20,6 @@ import { useEnviarFoto } from '../../hooks/useEnviarFoto'
 import { useExcluirConta } from '../../hooks/useExcluirConta'
 import { useMinhaConta } from '../../hooks/useMinhaConta'
 import { useRemoverFoto } from '../../hooks/useRemoverFoto'
-import { fotoSchema } from '../../schemas/fotoSchema'
 import type { AlteracaoSenhaRequest, AtualizacaoContaRequest } from '../../types'
 import { AreaExclusao, Pagina, Titulo } from './MinhaContaStyles'
 
@@ -53,7 +53,7 @@ export function MinhaConta() {
   }
 
   const aoSelecionarFoto = (arquivo: File) => {
-    const validacao = fotoSchema.safeParse(arquivo)
+    const validacao = campoImagem.safeParse(arquivo)
     if (!validacao.success) {
       notificar({ mensagem: validacao.error.issues[0].message, tipo: 'erro' })
       return

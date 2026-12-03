@@ -24,3 +24,12 @@ export const campoTelefone = z
 export function apenasDigitos(texto: string) {
   return texto.replace(/\D/g, '')
 }
+
+export const TIPOS_IMAGEM_ACEITOS = ['image/jpeg', 'image/png', 'image/webp']
+
+const TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024
+
+export const campoImagem = z
+  .instanceof(File)
+  .refine((arquivo) => TIPOS_IMAGEM_ACEITOS.includes(arquivo.type), 'Envie uma imagem JPEG, PNG ou WebP.')
+  .refine((arquivo) => arquivo.size <= TAMANHO_MAXIMO_IMAGEM, 'A imagem deve ter no máximo 5 MB.')

@@ -1,8 +1,8 @@
 import { useRef, type ChangeEvent } from 'react'
 import { Button } from '@mui/material'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
+import { TIPOS_IMAGEM_ACEITOS } from '../../../../shared/utils/validacao'
 import { Icon } from '../../../../theme'
-import { TIPOS_FOTO_ACEITOS } from '../../schemas/fotoSchema'
 import { Acoes, Container, Dica, Identificacao, Informacoes, Nome } from './FotoContaStyles'
 
 interface FotoContaProps {
@@ -49,7 +49,7 @@ export function FotoConta({
       <input
         ref={campoArquivo}
         type="file"
-        accept={TIPOS_FOTO_ACEITOS.join(',')}
+        accept={TIPOS_IMAGEM_ACEITOS.join(',')}
         hidden
         tabIndex={-1}
         aria-hidden
