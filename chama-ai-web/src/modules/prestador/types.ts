@@ -85,3 +85,38 @@ export interface PerfilPrestador {
   fotos: FotoPrestador[]
   disponibilidades: Disponibilidade[]
 }
+
+export interface TipoContato {
+  codigo: string
+  nome: string
+  icone: string | null
+}
+
+export interface ContatoPrestadorRequest {
+  tipo: string
+  valor: string
+  principal: boolean
+}
+
+export interface ServicoRequest {
+  categoriaId: string
+  titulo: string
+  descricao: string | null
+  precoAPartirDe: number | null
+  unidadePreco: string | null
+}
+
+export interface PerfilPrestadorRequest {
+  nomeProfissional: string
+  descricao: string | null
+  anosExperiencia: number | null
+  cidadeId: string
+  latitude: number | null
+  longitude: number | null
+  raioAtendimentoKm: number | null
+  categoriaIds: string[]
+  regiaoCidadeIds: string[]
+  contatos: ContatoPrestadorRequest[]
+  servicos: ServicoRequest[]
+  disponibilidades: Disponibilidade[]
+}
