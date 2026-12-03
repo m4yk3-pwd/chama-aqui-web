@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react'
 import { IconButton, ListItemIcon, Menu, MenuItem } from '@mui/material'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
 import { Icon } from '../../../../theme'
 import { useAuth } from '../../../auth'
@@ -55,6 +55,14 @@ export function MenuConta() {
           <NomeConta variant="subtitle2">{nome}</NomeConta>
           <EmailConta variant="caption">{email}</EmailConta>
         </IdentificacaoConta>
+        {usuario.perfil === 'CLIENTE' && (
+          <MenuItem component={Link} to="/meus-pedidos" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="pedidos" size="sm" />
+            </ListItemIcon>
+            Meus pedidos
+          </MenuItem>
+        )}
         <MenuItem onClick={aoSair}>
           <ListItemIcon>
             <Icon name="sair" size="sm" />
