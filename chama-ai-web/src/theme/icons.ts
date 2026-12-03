@@ -43,6 +43,8 @@ import {
   Settings,
   SlidersHorizontal,
   ShieldCheck,
+  ImageUp,
+  Trash2,
   Star,
   Store,
   User,
@@ -111,6 +113,8 @@ export const icons = {
   experiencia: Briefcase,
   fotos: Image,
   prestadorNaoEncontrado: UserX,
+  enviarFoto: ImageUp,
+  excluir: Trash2,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;
