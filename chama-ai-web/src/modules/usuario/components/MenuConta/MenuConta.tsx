@@ -55,14 +55,20 @@ export function MenuConta() {
           <NomeConta variant="subtitle2">{nome}</NomeConta>
           <EmailConta variant="caption">{email}</EmailConta>
         </IdentificacaoConta>
-        {usuario.perfil === 'CLIENTE' && (
-          <MenuItem component={Link} to="/meus-pedidos" onClick={fechar}>
+        {usuario.perfil === 'CLIENTE' && [
+          <MenuItem key="pedidos" component={Link} to="/meus-pedidos" onClick={fechar}>
             <ListItemIcon>
               <Icon name="pedidos" size="sm" />
             </ListItemIcon>
             Meus pedidos
-          </MenuItem>
-        )}
+          </MenuItem>,
+          <MenuItem key="favoritos" component={Link} to="/favoritos" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="favorito" size="sm" />
+            </ListItemIcon>
+            Favoritos
+          </MenuItem>,
+        ]}
         <MenuItem onClick={aoSair}>
           <ListItemIcon>
             <Icon name="sair" size="sm" />

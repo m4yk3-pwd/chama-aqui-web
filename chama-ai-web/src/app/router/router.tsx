@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { Cadastro, Login } from '../../modules/auth'
 import { Inicio, ResultadosBusca } from '../../modules/busca'
+import { Favoritos } from '../../modules/favorito'
 import { PerfilPublico } from '../../modules/prestador'
 import { MeusPedidos } from '../../modules/solicitacao'
 import { LayoutAutenticacao } from '../layouts/LayoutAutenticacao/LayoutAutenticacao'
@@ -21,7 +22,10 @@ export const router = createBrowserRouter([
         children: [
           {
             element: <RotaPorPerfil perfis={['CLIENTE']} />,
-            children: [{ path: '/meus-pedidos', element: <MeusPedidos /> }],
+            children: [
+              { path: '/meus-pedidos', element: <MeusPedidos /> },
+              { path: '/favoritos', element: <Favoritos /> },
+            ],
           },
         ],
       },
