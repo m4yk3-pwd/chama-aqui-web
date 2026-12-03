@@ -10,6 +10,7 @@ export const LIMITES_PERFIL = {
   disponibilidades: 21,
   descricao: 2000,
   descricaoServico: 1000,
+  fotos: 10,
 } as const
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/
