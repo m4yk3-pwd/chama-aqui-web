@@ -6,6 +6,7 @@ export function useCriarAvaliacao() {
 
   return useMutation({
     mutationFn: avaliacaoApi.criarAvaliacao,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['solicitacoes'] }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['avaliacoes'] })
       queryClient.invalidateQueries({ queryKey: ['prestadores'] })

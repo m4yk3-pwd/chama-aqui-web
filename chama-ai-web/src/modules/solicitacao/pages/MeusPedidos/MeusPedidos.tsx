@@ -67,7 +67,6 @@ export function MeusPedidos() {
   const { notificar } = useNotificacao()
   const [cancelamento, setCancelamento] = useState<DialogoAtivo | null>(null)
   const [avaliacao, setAvaliacao] = useState<DialogoAtivo | null>(null)
-  const [avaliadas, setAvaliadas] = useState<ReadonlySet<string>>(new Set())
   const cancelar = useCancelarSolicitacao()
   const criarAvaliacao = useCriarAvaliacao()
 
@@ -88,8 +87,6 @@ export function MeusPedidos() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const marcarComoAvaliada = (id: string) => setAvaliadas((atuais) => new Set(atuais).add(id))
-
   const confirmarCancelamento = async ({ motivo }: CancelamentoFormulario) => {
     if (!cancelamento) {
       return
@@ -103,9 +100,12 @@ export function MeusPedidos() {
     if (!avaliacao) {
       return
     }
-    const { id } = avaliacao.solicitacao
     try {
-      await criarAvaliacao.mutateAsync({ solicitacaoId: id, nota, comentario: comentario || null })
+      await criarAvaliacao.mutateAsync({
+        solicitacaoId: avaliacao.solicitacao.id,
+        nota,
+        comentario: comentario || null,
+      })
       notificar({ mensagem: 'Avaliação enviada. Obrigado por contar como foi!' })
     } catch (erro) {
       const erroApi = interpretarErroApi(erro)
@@ -114,7 +114,6 @@ export function MeusPedidos() {
       }
       notificar({ mensagem: erroApi.mensagem, tipo: 'informacao' })
     }
-    marcarComoAvaliada(id)
     setAvaliacao(fecharDialogo)
   }
 
@@ -151,7 +150,6 @@ export function MeusPedidos() {
             <li key={solicitacao.id}>
               <CardSolicitacao
                 solicitacao={solicitacao}
-                avaliada={avaliadas.has(solicitacao.id)}
                 aoCancelar={() => setCancelamento({ solicitacao, aberto: true })}
                 aoAvaliar={() => setAvaliacao({ solicitacao, aberto: true })}
               />

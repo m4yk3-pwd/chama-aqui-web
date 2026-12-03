@@ -19,7 +19,6 @@ import {
 
 interface CardSolicitacaoProps {
   solicitacao: Solicitacao
-  avaliada: boolean
   aoCancelar: () => void
   aoAvaliar: () => void
 }
@@ -35,7 +34,7 @@ function descreverDesfecho(solicitacao: Solicitacao) {
   return null
 }
 
-export function CardSolicitacao({ solicitacao, avaliada, aoCancelar, aoAvaliar }: CardSolicitacaoProps) {
+export function CardSolicitacao({ solicitacao, aoCancelar, aoAvaliar }: CardSolicitacaoProps) {
   const titulo = solicitacao.servicoTitulo ?? solicitacao.categoriaNome ?? 'Serviço a combinar'
   const desfecho = descreverDesfecho(solicitacao)
 
@@ -68,7 +67,7 @@ export function CardSolicitacao({ solicitacao, avaliada, aoCancelar, aoAvaliar }
 
       {solicitacao.status === 'CONCLUIDA' && (
         <Rodape>
-          {avaliada ? (
+          {solicitacao.avaliada ? (
             <SeloAvaliado variant="body2">
               <Icon name="checkCirculo" size="sm" />
               Você já avaliou este serviço

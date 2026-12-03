@@ -22,6 +22,7 @@ export interface Solicitacao {
   concluidaEm: string | null
   canceladaEm: string | null
   motivoCancelamento: string | null
+  avaliada: boolean
   linkWhatsapp: string | null
 }
 
