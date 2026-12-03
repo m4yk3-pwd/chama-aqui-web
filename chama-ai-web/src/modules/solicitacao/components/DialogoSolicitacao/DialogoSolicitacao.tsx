@@ -1,30 +1,18 @@
 import { useState, type ReactNode } from 'react'
-import { Alert, Button, Dialog, IconButton, MenuItem, Typography, useMediaQuery } from '@mui/material'
-import { useTheme } from '@mui/material/styles'
+import { Alert, Button, MenuItem, Typography } from '@mui/material'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { interpretarErroApi } from '../../../../shared/api/erroApi'
 import { CampoTexto } from '../../../../shared/components/CampoTexto/CampoTexto'
+import { Dialogo } from '../../../../shared/components/Dialogo/Dialogo'
 import { EstadoVazio } from '../../../../shared/components/EstadoVazio/EstadoVazio'
 import { aplicarErrosNosCampos } from '../../../../shared/utils/formulario'
 import { Icon } from '../../../../theme'
 import { solicitacaoSchema, type SolicitacaoFormulario } from '../../schemas/solicitacaoSchema'
 import type { Solicitacao } from '../../types'
-import {
-  Acoes,
-  AvisoWhatsapp,
-  Cabecalho,
-  Campos,
-  Confirmacao,
-  Formulario,
-  OutrosContatos,
-  Subtitulo,
-  Titulo,
-  Titulos,
-} from './DialogoSolicitacaoStyles'
+import { AvisoWhatsapp, OutrosContatos } from './DialogoSolicitacaoStyles'
 
 const CAMPOS: (keyof SolicitacaoFormulario)[] = ['servicoId', 'descricao']
-const ID_TITULO = 'titulo-dialogo-solicitacao'
 
 interface OpcaoServico {
   id: string
@@ -54,8 +42,6 @@ export function DialogoSolicitacao({
   aoEnviar,
   aoFechar,
 }: DialogoSolicitacaoProps) {
-  const theme = useTheme()
-  const telaCheia = useMediaQuery(theme.breakpoints.down('sm'))
   const [mensagemErro, setMensagemErro] = useState<string | null>(null)
   const { control, handleSubmit, setError, reset } = useForm<SolicitacaoFormulario>({
     resolver: zodResolver(solicitacaoSchema),
@@ -78,29 +64,19 @@ export function DialogoSolicitacao({
     }
   })
 
-  const fechar = () => {
-    if (!enviando) {
-      aoFechar()
-    }
-  }
-
-  const cabecalho = (
-    <Cabecalho>
-      <Titulos>
-        <Titulo variant="h3" component="h2" id={ID_TITULO}>
-          {solicitacaoCriada ? 'Solicitação enviada' : 'Solicitar serviço'}
-        </Titulo>
-        <Subtitulo variant="body2">{nomeProfissional}</Subtitulo>
-      </Titulos>
-      <IconButton onClick={fechar} disabled={enviando} aria-label="Fechar">
-        <Icon name="fechar" />
-      </IconButton>
-    </Cabecalho>
-  )
-
-  const confirmacao = solicitacaoCriada && (
-    <>
-      <Confirmacao>
+  if (solicitacaoCriada) {
+    return (
+      <Dialogo
+        aberto={aberto}
+        titulo="Solicitação enviada"
+        subtitulo={nomeProfissional}
+        aoFechar={aoFechar}
+        acoes={
+          <Button variant="outlined" onClick={aoFechar}>
+            Fechar
+          </Button>
+        }
+      >
         <EstadoVazio
           icone="checkCirculo"
           titulo="Pedido registrado!"
@@ -133,72 +109,60 @@ export function DialogoSolicitacao({
             {outrosContatos}
           </OutrosContatos>
         )}
-      </Confirmacao>
-      <Acoes>
-        <Button variant="outlined" onClick={aoFechar}>
-          Fechar
-        </Button>
-      </Acoes>
-    </>
-  )
-
-  const formulario = (
-    <Formulario onSubmit={enviar} noValidate>
-      <Campos>
-        {mensagemErro && <Alert severity="error">{mensagemErro}</Alert>}
-        {servicos.length > 0 && (
-          <CampoTexto
-            control={control}
-            name="servicoId"
-            label="Serviço"
-            select
-            slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
-          >
-            <MenuItem value="">Outro / não sei ainda</MenuItem>
-            {servicos.map((servico) => (
-              <MenuItem key={servico.id} value={servico.id}>
-                {servico.titulo}
-              </MenuItem>
-            ))}
-          </CampoTexto>
-        )}
-        <CampoTexto
-          control={control}
-          name="descricao"
-          label="O que você precisa?"
-          multiline
-          minRows={4}
-          maxRows={10}
-          autoFocus
-          helperText="Conte o problema, o local e quando seria bom para você."
-        />
-        <AvisoWhatsapp variant="body2">
-          <Icon name="mensagem" size="sm" />
-          Ao enviar, abrimos o WhatsApp do profissional com o seu pedido já escrito.
-        </AvisoWhatsapp>
-      </Campos>
-      <Acoes>
-        <Button variant="outlined" onClick={fechar} disabled={enviando}>
-          Cancelar
-        </Button>
-        <Button type="submit" loading={enviando}>
-          Enviar solicitação
-        </Button>
-      </Acoes>
-    </Formulario>
-  )
+      </Dialogo>
+    )
+  }
 
   return (
-    <Dialog
-      open={aberto}
-      onClose={fechar}
-      fullScreen={telaCheia}
-      fullWidth
-      maxWidth="sm"
-      aria-labelledby={ID_TITULO}
+    <Dialogo
+      aberto={aberto}
+      titulo="Solicitar serviço"
+      subtitulo={nomeProfissional}
+      fechamentoBloqueado={enviando}
+      aoEnviar={enviar}
+      aoFechar={aoFechar}
+      acoes={
+        <>
+          <Button variant="outlined" onClick={aoFechar} disabled={enviando}>
+            Cancelar
+          </Button>
+          <Button type="submit" loading={enviando}>
+            Enviar solicitação
+          </Button>
+        </>
+      }
     >
-      {cabecalho}
-      {confirmacao || formulario}
-    </Dialog>
+      {mensagemErro && <Alert severity="error">{mensagemErro}</Alert>}
+      {servicos.length > 0 && (
+        <CampoTexto
+          control={control}
+          name="servicoId"
+          label="Serviço"
+          select
+          slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
+        >
+          <MenuItem value="">Outro / não sei ainda</MenuItem>
+          {servicos.map((servico) => (
+            <MenuItem key={servico.id} value={servico.id}>
+              {servico.titulo}
+            </MenuItem>
+          ))}
+        </CampoTexto>
+      )}
+      <CampoTexto
+        control={control}
+        name="descricao"
+        label="O que você precisa?"
+        multiline
+        minRows={4}
+        maxRows={10}
+        autoFocus
+        helperText="Conte o problema, o local e quando seria bom para você."
+      />
+      <AvisoWhatsapp variant="body2">
+        <Icon name="mensagem" size="sm" />
+        Ao enviar, abrimos o WhatsApp do profissional com o seu pedido já escrito.
+      </AvisoWhatsapp>
+    </Dialogo>
   )
 }
