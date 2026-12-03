@@ -1,18 +1,18 @@
 import { useId, type ReactNode } from 'react'
-import { Cabecalho, Descricao, Secao, Titulo } from './SecaoContaStyles'
+import { Cabecalho, Container, Descricao, Titulo } from './SecaoStyles'
 
-interface SecaoContaProps {
+interface SecaoProps {
   titulo: string
   descricao?: string
   perigo?: boolean
   children: ReactNode
 }
 
-export function SecaoConta({ titulo, descricao, perigo = false, children }: SecaoContaProps) {
+export function Secao({ titulo, descricao, perigo = false, children }: SecaoProps) {
   const idTitulo = useId()
 
   return (
-    <Secao aria-labelledby={idTitulo} perigo={perigo}>
+    <Container aria-labelledby={idTitulo} perigo={perigo}>
       <Cabecalho>
         <Titulo variant="h4" component="h2" id={idTitulo}>
           {titulo}
@@ -20,6 +20,6 @@ export function SecaoConta({ titulo, descricao, perigo = false, children }: Seca
         {descricao && <Descricao variant="body2">{descricao}</Descricao>}
       </Cabecalho>
       {children}
-    </Secao>
+    </Container>
   )
 }

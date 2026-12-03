@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material'
 import { styled } from '@mui/material/styles'
 
-export const Secao = styled('section', {
+export const Container = styled('section', {
   shouldForwardProp: (propriedade) => propriedade !== 'perigo',
 })<{ perigo: boolean }>(({ theme, perigo }) => ({
   display: 'flex',

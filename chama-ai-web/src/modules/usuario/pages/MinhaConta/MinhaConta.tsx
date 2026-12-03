@@ -5,6 +5,7 @@ import { interpretarErroApi } from '../../../../shared/api/erroApi'
 import { DialogoConfirmacao } from '../../../../shared/components/DialogoConfirmacao/DialogoConfirmacao'
 import { EstadoErro } from '../../../../shared/components/EstadoErro/EstadoErro'
 import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarregando/IndicadorCarregando'
+import { Secao } from '../../../../shared/components/Secao/Secao'
 import { useNotificacao } from '../../../../shared/hooks/useNotificacao'
 import { formatarData } from '../../../../shared/utils/formatacao'
 import { Icon } from '../../../../theme'
@@ -12,7 +13,6 @@ import { useAuth } from '../../../auth'
 import { FormularioDadosConta } from '../../components/FormularioDadosConta/FormularioDadosConta'
 import { FormularioSenha } from '../../components/FormularioSenha/FormularioSenha'
 import { FotoConta } from '../../components/FotoConta/FotoConta'
-import { SecaoConta } from '../../components/SecaoConta/SecaoConta'
 import { useAlterarSenha } from '../../hooks/useAlterarSenha'
 import { useAtualizarMinhaConta } from '../../hooks/useAtualizarMinhaConta'
 import { useEnviarFoto } from '../../hooks/useEnviarFoto'
@@ -97,7 +97,7 @@ export function MinhaConta() {
 
     return (
       <>
-        <SecaoConta titulo="Foto">
+        <Secao titulo="Foto">
           <FotoConta
             nome={conta.nome}
             fotoUrl={conta.fotoUrl}
@@ -107,22 +107,22 @@ export function MinhaConta() {
             aoSelecionarArquivo={aoSelecionarFoto}
             aoRemover={() => setConfirmacao('removerFoto')}
           />
-        </SecaoConta>
+        </Secao>
 
-        <SecaoConta titulo="Dados pessoais">
+        <Secao titulo="Dados pessoais">
           <FormularioDadosConta
             key={conta.id}
             conta={conta}
             salvando={atualizarConta.isPending}
             aoSalvar={salvarDados}
           />
-        </SecaoConta>
+        </Secao>
 
-        <SecaoConta titulo="Senha" descricao="Para trocar, confirme a senha que você usa hoje.">
+        <Secao titulo="Senha" descricao="Para trocar, confirme a senha que você usa hoje.">
           <FormularioSenha salvando={alterarSenha.isPending} aoSalvar={trocarSenha} />
-        </SecaoConta>
+        </Secao>
 
-        <SecaoConta
+        <Secao
           titulo="Excluir conta"
           descricao="Seus dados pessoais são apagados. Pedidos e avaliações já feitos ficam anônimos."
           perigo
@@ -137,7 +137,7 @@ export function MinhaConta() {
               Excluir minha conta
             </Button>
           </AreaExclusao>
-        </SecaoConta>
+        </Secao>
       </>
     )
   }
