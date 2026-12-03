@@ -1,4 +1,6 @@
+export { ROTULO_STATUS_SOLICITACAO } from './types'
 export type { Solicitacao, SolicitacaoRequest, StatusSolicitacao } from './types'
 export type { SolicitacaoFormulario } from './schemas/solicitacaoSchema'
 export { useCriarSolicitacao } from './hooks/useCriarSolicitacao'
 export { DialogoSolicitacao } from './components/DialogoSolicitacao/DialogoSolicitacao'
+export { ChipStatusSolicitacao } from './components/ChipStatusSolicitacao/ChipStatusSolicitacao'

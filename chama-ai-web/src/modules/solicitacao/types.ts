@@ -24,3 +24,9 @@ export interface Solicitacao {
   motivoCancelamento: string | null
   linkWhatsapp: string | null
 }
+
+export const ROTULO_STATUS_SOLICITACAO: Record<StatusSolicitacao, string> = {
+  SOLICITADA: 'Pendente',
+  CONCLUIDA: 'Concluída',
+  CANCELADA: 'Cancelada',
+}
