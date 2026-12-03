@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
 import { Chip } from '@mui/material'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
 import { NotaEstrelas } from '../../../../shared/components/NotaEstrelas/NotaEstrelas'
 import { Icon } from '../../../../theme'
 import type { PerfilPrestador } from '../../types'
 import {
+  AreaAcao,
   Cabecalho,
   Capa,
   Categorias,
@@ -16,6 +18,7 @@ import {
 
 interface CabecalhoPerfilProps {
   perfil: PerfilPrestador
+  acao?: ReactNode
 }
 
 function descreverExperiencia(anos: number) {
@@ -25,7 +28,7 @@ function descreverExperiencia(anos: number) {
   return anos === 1 ? '1 ano de experiência' : `${anos} anos de experiência`
 }
 
-export function CabecalhoPerfil({ perfil }: CabecalhoPerfilProps) {
+export function CabecalhoPerfil({ perfil, acao }: CabecalhoPerfilProps) {
   return (
     <Cabecalho>
       <Capa />
@@ -58,6 +61,7 @@ export function CabecalhoPerfil({ perfil }: CabecalhoPerfilProps) {
             </ItemResumo>
           )}
         </Resumo>
+        {acao && <AreaAcao>{acao}</AreaAcao>}
       </Conteudo>
     </Cabecalho>
   )

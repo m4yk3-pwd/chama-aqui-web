@@ -61,3 +61,12 @@ export const ItemResumo = styled('li')(({ theme }) => ({
   gap: theme.spacing(theme.space.xxs),
   color: theme.palette.text.secondary,
 }))
+
+export const AreaAcao = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  marginTop: theme.spacing(theme.space.xs),
+  [theme.breakpoints.up('sm')]: {
+    flexDirection: 'row',
+  },
+}))

@@ -7,9 +7,12 @@ import { EstadoVazio } from '../../../../shared/components/EstadoVazio/EstadoVaz
 import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarregando/IndicadorCarregando'
 import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { Icon } from '../../../../theme'
+import { useAuth } from '../../../auth'
 import { ListaAvaliacoes, useAvaliacoesPrestador } from '../../../avaliacao'
+import { DialogoSolicitacao, useCriarSolicitacao, type SolicitacaoFormulario } from '../../../solicitacao'
 import { CabecalhoPerfil } from '../../components/CabecalhoPerfil/CabecalhoPerfil'
 import { GaleriaFotos } from '../../components/GaleriaFotos/GaleriaFotos'
+import { ListaContatos } from '../../components/ListaContatos/ListaContatos'
 import { ListaServicos } from '../../components/ListaServicos/ListaServicos'
 import { SobrePrestador } from '../../components/SobrePrestador/SobrePrestador'
 import { usePerfilPrestador } from '../../hooks/usePerfilPrestador'
@@ -19,6 +22,7 @@ const ABAS = ['sobre', 'servicos', 'avaliacoes', 'fotos'] as const
 type Aba = (typeof ABAS)[number]
 
 const STATUS_NAO_ENCONTRADO = 404
+const PARAMETRO_SOLICITAR = 'solicitar'
 
 export function PerfilPublico() {
   const { id = '' } = useParams()
@@ -28,14 +32,54 @@ export function PerfilPublico() {
   const [paginaAvaliacoes, setPaginaAvaliacoes] = useState(0)
   const perfil = usePerfilPrestador(id)
   const avaliacoes = useAvaliacoesPrestador(id, paginaAvaliacoes)
+  const { usuario, carregandoSessao } = useAuth()
+  const criarSolicitacao = useCriarSolicitacao()
 
   const aba: Aba = ABAS.find((opcao) => opcao === parametros.get('aba')) ?? 'sobre'
   const temHistorico = location.key !== 'default'
+  const podeSolicitar = !usuario || usuario.perfil === 'CLIENTE'
+  const servicoSolicitado = parametros.get(PARAMETRO_SOLICITAR)
+  const dialogoAberto = servicoSolicitado !== null && usuario?.perfil === 'CLIENTE'
+
+  const [servicoDoDialogo, setServicoDoDialogo] = useState(servicoSolicitado)
+  if (servicoSolicitado !== null && servicoSolicitado !== servicoDoDialogo) {
+    setServicoDoDialogo(servicoSolicitado)
+  }
 
   const mudarAba = (novaAba: Aba) =>
     setParametros(novaAba === 'sobre' ? {} : { aba: novaAba }, { replace: true })
 
   const voltar = () => (temHistorico ? navigate(-1) : navigate('/buscar'))
+
+  const abrirSolicitacao = (servicoId: string | null = null) => {
+    const novosParametros = new URLSearchParams(parametros)
+    novosParametros.set(PARAMETRO_SOLICITAR, servicoId ?? '')
+
+    if (!usuario && !carregandoSessao) {
+      navigate('/entrar', { state: { de: `${location.pathname}?${novosParametros}` } })
+      return
+    }
+
+    criarSolicitacao.reset()
+    setParametros(novosParametros, { replace: true })
+  }
+
+  const fecharSolicitacao = () => {
+    const novosParametros = new URLSearchParams(parametros)
+    novosParametros.delete(PARAMETRO_SOLICITAR)
+    setParametros(novosParametros, { replace: true })
+  }
+
+  const enviarSolicitacao = async (dados: SolicitacaoFormulario) => {
+    const solicitacao = await criarSolicitacao.mutateAsync({
+      prestadorId: id,
+      servicoId: dados.servicoId || null,
+      descricao: dados.descricao,
+    })
+    if (solicitacao.linkWhatsapp) {
+      window.open(solicitacao.linkWhatsapp, '_blank', 'noopener')
+    }
+  }
 
   const conteudo = () => {
     if (perfil.isPending) {
@@ -74,7 +118,10 @@ export function PerfilPublico() {
               descricao="Entre em contato para combinar o serviço e o preço."
             />
           ) : (
-            <ListaServicos servicos={dados.servicos} />
+            <ListaServicos
+              servicos={dados.servicos}
+              aoSolicitar={podeSolicitar ? abrirSolicitacao : undefined}
+            />
           )
         case 'avaliacoes':
           if (avaliacoes.isPending) {
@@ -120,7 +167,16 @@ export function PerfilPublico() {
 
     return (
       <>
-        <CabecalhoPerfil perfil={dados} />
+        <CabecalhoPerfil
+          perfil={dados}
+          acao={
+            podeSolicitar && (
+              <Button size="large" onClick={() => abrirSolicitacao()} startIcon={<Icon name="mensagem" size="sm" />}>
+                Solicitar serviço
+              </Button>
+            )
+          }
+        />
         <AreaAbas>
           <Tabs
             value={aba}
@@ -143,6 +199,18 @@ export function PerfilPublico() {
         <PainelAba role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`}>
           {painel()}
         </PainelAba>
+        <DialogoSolicitacao
+          key={servicoDoDialogo ?? ''}
+          aberto={dialogoAberto}
+          nomeProfissional={dados.nomeProfissional}
+          servicos={dados.servicos}
+          servicoInicialId={servicoDoDialogo || null}
+          enviando={criarSolicitacao.isPending}
+          solicitacaoCriada={criarSolicitacao.data ?? null}
+          outrosContatos={<ListaContatos contatos={dados.contatos} />}
+          aoEnviar={enviarSolicitacao}
+          aoFechar={fecharSolicitacao}
+        />
       </>
     )
   }

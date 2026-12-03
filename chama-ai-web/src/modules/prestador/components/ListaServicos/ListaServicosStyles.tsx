@@ -35,8 +35,16 @@ export const DescricaoServico = styled(Typography)(({ theme }) => ({
   overflowWrap: 'anywhere',
 }))
 
-export const Preco = styled(Typography)(({ theme }) => ({
+export const RodapeServico = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: theme.spacing(theme.space.xs, theme.space.md),
   marginTop: theme.spacing(theme.space.xs),
+}))
+
+export const Preco = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }))
 
