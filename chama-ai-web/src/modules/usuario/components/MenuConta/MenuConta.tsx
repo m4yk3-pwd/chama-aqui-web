@@ -69,14 +69,20 @@ export function MenuConta() {
             Favoritos
           </MenuItem>,
         ]}
-        {usuario.perfil === 'PRESTADOR' && (
-          <MenuItem component={Link} to="/prestador/solicitacoes" onClick={fechar}>
+        {usuario.perfil === 'PRESTADOR' && [
+          <MenuItem key="perfil-profissional" component={Link} to="/prestador/perfil" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="experiencia" size="sm" />
+            </ListItemIcon>
+            Meu perfil profissional
+          </MenuItem>,
+          <MenuItem key="solicitacoes" component={Link} to="/prestador/solicitacoes" onClick={fechar}>
             <ListItemIcon>
               <Icon name="pedidos" size="sm" />
             </ListItemIcon>
             Solicitações recebidas
-          </MenuItem>
-        )}
+          </MenuItem>,
+        ]}
         <MenuItem component={Link} to="/minha-conta" onClick={fechar}>
           <ListItemIcon>
             <Icon name="perfil" size="sm" />
