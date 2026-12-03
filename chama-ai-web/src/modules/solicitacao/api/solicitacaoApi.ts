@@ -22,3 +22,19 @@ export async function cancelarSolicitacao(id: string, motivo: string | null) {
   const { data } = await httpClient.patch<Solicitacao>(`/solicitacoes/${id}/cancelar`, { motivo })
   return data
 }
+
+export async function listarSolicitacoesRecebidas(
+  status: StatusSolicitacao | null,
+  pagina: number,
+  tamanhoPagina: number,
+) {
+  const { data } = await httpClient.get<Page<Solicitacao>>('/solicitacoes/recebidas', {
+    params: { status: status ?? undefined, page: pagina, size: tamanhoPagina },
+  })
+  return data
+}
+
+export async function concluirSolicitacao(id: string) {
+  const { data } = await httpClient.patch<Solicitacao>(`/solicitacoes/${id}/concluir`)
+  return data
+}

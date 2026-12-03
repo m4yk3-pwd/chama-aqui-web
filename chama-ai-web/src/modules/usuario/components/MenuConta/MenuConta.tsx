@@ -69,6 +69,14 @@ export function MenuConta() {
             Favoritos
           </MenuItem>,
         ]}
+        {usuario.perfil === 'PRESTADOR' && (
+          <MenuItem component={Link} to="/prestador/solicitacoes" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="pedidos" size="sm" />
+            </ListItemIcon>
+            Solicitações recebidas
+          </MenuItem>
+        )}
         <MenuItem onClick={aoSair}>
           <ListItemIcon>
             <Icon name="sair" size="sm" />

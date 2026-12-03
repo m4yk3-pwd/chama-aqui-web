@@ -3,7 +3,7 @@ import { Cadastro, Login } from '../../modules/auth'
 import { Inicio, ResultadosBusca } from '../../modules/busca'
 import { Favoritos } from '../../modules/favorito'
 import { PerfilPublico } from '../../modules/prestador'
-import { MeusPedidos } from '../../modules/solicitacao'
+import { MeusPedidos, SolicitacoesRecebidas } from '../../modules/solicitacao'
 import { LayoutAutenticacao } from '../layouts/LayoutAutenticacao/LayoutAutenticacao'
 import { LayoutPublico } from '../layouts/LayoutPublico/LayoutPublico'
 import { RotaPorPerfil } from './RotaPorPerfil'
@@ -26,6 +26,10 @@ export const router = createBrowserRouter([
               { path: '/meus-pedidos', element: <MeusPedidos /> },
               { path: '/favoritos', element: <Favoritos /> },
             ],
+          },
+          {
+            element: <RotaPorPerfil perfis={['PRESTADOR']} />,
+            children: [{ path: '/prestador/solicitacoes', element: <SolicitacoesRecebidas /> }],
           },
         ],
       },
