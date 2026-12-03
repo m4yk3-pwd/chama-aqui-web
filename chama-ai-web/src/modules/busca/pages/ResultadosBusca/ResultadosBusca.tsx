@@ -7,6 +7,7 @@ import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarr
 import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { Icon } from '../../../../theme'
 import { useCategorias } from '../../../categoria'
+import { BotaoFavorito } from '../../../favorito'
 import { ListaPrestadores } from '../../../prestador'
 import { BarraBusca } from '../../components/BarraBusca/BarraBusca'
 import { FiltrosBusca } from '../../components/FiltrosBusca/FiltrosBusca'
@@ -147,7 +148,13 @@ export function ResultadosBusca() {
             />
           ) : (
             <Resultados aria-busy={busca.isFetching} carregando={busca.isPlaceholderData}>
-              <ListaPrestadores prestadores={busca.data.content} rotulo="Profissionais encontrados" />
+              <ListaPrestadores
+                prestadores={busca.data.content}
+                rotulo="Profissionais encontrados"
+                acaoDoPrestador={(prestador) => (
+                  <BotaoFavorito prestadorId={prestador.id} nomeProfissional={prestador.nomeProfissional} />
+                )}
+              />
               <Paginacao
                 pagina={busca.data.page.number}
                 totalPaginas={busca.data.page.totalPages}

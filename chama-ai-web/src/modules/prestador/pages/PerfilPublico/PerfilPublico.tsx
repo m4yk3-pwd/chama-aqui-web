@@ -9,6 +9,7 @@ import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { Icon } from '../../../../theme'
 import { useAuth } from '../../../auth'
 import { ListaAvaliacoes, useAvaliacoesPrestador } from '../../../avaliacao'
+import { BotaoFavorito } from '../../../favorito'
 import { DialogoSolicitacao, useCriarSolicitacao, type SolicitacaoFormulario } from '../../../solicitacao'
 import { CabecalhoPerfil } from '../../components/CabecalhoPerfil/CabecalhoPerfil'
 import { GaleriaFotos } from '../../components/GaleriaFotos/GaleriaFotos'
@@ -16,7 +17,7 @@ import { ListaContatos } from '../../components/ListaContatos/ListaContatos'
 import { ListaServicos } from '../../components/ListaServicos/ListaServicos'
 import { SobrePrestador } from '../../components/SobrePrestador/SobrePrestador'
 import { usePerfilPrestador } from '../../hooks/usePerfilPrestador'
-import { AreaAbas, BotaoVoltar, Pagina, PainelAba } from './PerfilPublicoStyles'
+import { AreaAbas, BotaoSolicitar, BotaoVoltar, Pagina, PainelAba } from './PerfilPublicoStyles'
 
 const ABAS = ['sobre', 'servicos', 'avaliacoes', 'fotos'] as const
 type Aba = (typeof ABAS)[number]
@@ -171,9 +172,16 @@ export function PerfilPublico() {
           perfil={dados}
           acao={
             podeSolicitar && (
-              <Button size="large" onClick={() => abrirSolicitacao()} startIcon={<Icon name="mensagem" size="sm" />}>
-                Solicitar serviço
-              </Button>
+              <>
+                <BotaoSolicitar
+                  size="large"
+                  onClick={() => abrirSolicitacao()}
+                  startIcon={<Icon name="mensagem" size="sm" />}
+                >
+                  Solicitar serviço
+                </BotaoSolicitar>
+                <BotaoFavorito prestadorId={dados.id} nomeProfissional={dados.nomeProfissional} />
+              </>
             )
           }
         />

@@ -18,6 +18,13 @@ export const BotaoVoltar = styled(Button)({
   alignSelf: 'flex-start',
 })
 
+export const BotaoSolicitar = styled(Button)(({ theme }) => ({
+  flex: 1,
+  [theme.breakpoints.up('sm')]: {
+    flex: 'none',
+  },
+}))
+
 export const AreaAbas = styled('div')(({ theme }) => ({
   borderBottom: `1px solid ${theme.palette.divider}`,
 }))

@@ -4,6 +4,7 @@ import { EstadoVazio } from '../../../../shared/components/EstadoVazio/EstadoVaz
 import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarregando/IndicadorCarregando'
 import { Icon } from '../../../../theme'
 import { useCategorias } from '../../../categoria'
+import { BotaoFavorito } from '../../../favorito'
 import { ListaPrestadores } from '../../../prestador'
 import { BarraBusca } from '../../components/BarraBusca/BarraBusca'
 import { GradeCategorias } from '../../components/GradeCategorias/GradeCategorias'
@@ -91,7 +92,13 @@ export function Inicio() {
             icone="comunidade"
           />
         ) : (
-          <ListaPrestadores prestadores={bemAvaliados.data.content} rotulo="Profissionais bem avaliados" />
+          <ListaPrestadores
+            prestadores={bemAvaliados.data.content}
+            rotulo="Profissionais bem avaliados"
+            acaoDoPrestador={(prestador) => (
+              <BotaoFavorito prestadorId={prestador.id} nomeProfissional={prestador.nomeProfissional} />
+            )}
+          />
         )}
       </Secao>
     </>
