@@ -231,6 +231,7 @@ Os dados de contato do cliente só aparecem para o prestador numa solicitação 
 |---|---|---|
 | POST | `/avaliacoes` | `{ solicitacaoId, nota (1–5, inteira), comentario? (até 1000) }`; uma por solicitação |
 | GET | `/favoritos` | Lista paginada `{ prestador: PrestadorResumoDTO, favoritadoEm }` |
+| GET | `/favoritos/ids` | Ids dos prestadores favoritados (`string[]`), para marcar o coração na busca e no perfil |
 | PUT | `/favoritos/{prestadorId}` | Favorita (idempotente) |
 | DELETE | `/favoritos/{prestadorId}` | Desfavorita |
 
