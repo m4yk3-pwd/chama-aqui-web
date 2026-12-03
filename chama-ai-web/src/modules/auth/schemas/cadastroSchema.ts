@@ -1,26 +1,12 @@
 import { z } from 'zod'
+import { campoEmail, campoNome, campoTelefone } from '../../../shared/utils/validacao'
 
 export const cadastroSchema = z
   .object({
     tipoPerfil: z.enum(['CLIENTE', 'PRESTADOR'], 'Escolha como você quer usar o ChamaAqui.'),
-    nome: z
-      .string()
-      .trim()
-      .min(1, 'Informe seu nome.')
-      .max(255, 'O nome deve ter no máximo 255 caracteres.'),
-    email: z
-      .string()
-      .trim()
-      .min(1, 'Informe seu e-mail.')
-      .max(255, 'O e-mail deve ter no máximo 255 caracteres.')
-      .pipe(z.email('E-mail inválido.')),
-    telefone: z
-      .string()
-      .trim()
-      .refine(
-        (telefone) => telefone === '' || /^\d{10,11}$/.test(telefone.replace(/\D/g, '')),
-        'Informe o telefone com DDD, ex.: (31) 99999-9999.',
-      ),
+    nome: campoNome,
+    email: campoEmail,
+    telefone: campoTelefone,
     senha: z
       .string()
       .min(8, 'A senha deve ter pelo menos 8 caracteres.')

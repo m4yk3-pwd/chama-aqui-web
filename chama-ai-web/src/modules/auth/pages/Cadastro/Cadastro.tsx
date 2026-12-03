@@ -7,6 +7,7 @@ import { interpretarErroApi } from '../../../../shared/api/erroApi'
 import { CampoCheckbox } from '../../../../shared/components/CampoCheckbox/CampoCheckbox'
 import { CampoTexto } from '../../../../shared/components/CampoTexto/CampoTexto'
 import { aplicarErrosNosCampos } from '../../../../shared/utils/formulario'
+import { apenasDigitos } from '../../../../shared/utils/validacao'
 import { CampoSenha } from '../../components/CampoSenha/CampoSenha'
 import { FormularioAutenticacao } from '../../components/FormularioAutenticacao/FormularioAutenticacao'
 import { SeletorPerfil } from '../../components/SeletorPerfil/SeletorPerfil'
@@ -48,7 +49,7 @@ export function Cadastro() {
         nome: dados.nome,
         email: dados.email,
         senha: dados.senha,
-        telefone: dados.telefone ? dados.telefone.replace(/\D/g, '') : null,
+        telefone: dados.telefone ? apenasDigitos(dados.telefone) : null,
         tipoPerfil: dados.tipoPerfil,
         aceiteTermos: dados.aceiteTermos,
       },
