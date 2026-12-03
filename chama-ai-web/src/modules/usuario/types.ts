@@ -9,3 +9,14 @@ export interface MinhaConta {
   status: StatusConta
   criadoEm: string
 }
+
+export interface AtualizacaoContaRequest {
+  nome: string
+  email: string
+  telefone: string | null
+}
+
+export interface AlteracaoSenhaRequest {
+  senhaAtual: string
+  novaSenha: string
+}
