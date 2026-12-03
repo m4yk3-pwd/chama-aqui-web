@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from '../../modules/auth'
+import { NotificacaoProvider } from '../../shared/components/Notificacao/NotificacaoProvider'
 import { theme } from '../../theme'
 import { queryClient } from './queryClient'
 
@@ -14,7 +15,9 @@ export function Providers({ children }: ProvidersProps) {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>{children}</AuthProvider>
+        <NotificacaoProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </NotificacaoProvider>
       </QueryClientProvider>
     </ThemeProvider>
   )
