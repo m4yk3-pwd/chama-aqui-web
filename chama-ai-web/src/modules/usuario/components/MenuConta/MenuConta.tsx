@@ -83,6 +83,26 @@ export function MenuConta() {
             Solicitações recebidas
           </MenuItem>,
         ]}
+        {usuario.perfil === 'ADMINISTRADOR' && [
+          <MenuItem key="admin-usuarios" component={Link} to="/admin/usuarios" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="usuarios" size="sm" />
+            </ListItemIcon>
+            Usuários
+          </MenuItem>,
+          <MenuItem key="admin-categorias" component={Link} to="/admin/categorias" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="categorias" size="sm" />
+            </ListItemIcon>
+            Categorias
+          </MenuItem>,
+          <MenuItem key="admin-moderacao" component={Link} to="/admin/moderacao" onClick={fechar}>
+            <ListItemIcon>
+              <Icon name="historico" size="sm" />
+            </ListItemIcon>
+            Moderação
+          </MenuItem>,
+        ]}
         <MenuItem component={Link} to="/minha-conta" onClick={fechar}>
           <ListItemIcon>
             <Icon name="perfil" size="sm" />

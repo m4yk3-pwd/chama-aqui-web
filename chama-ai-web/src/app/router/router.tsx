@@ -1,10 +1,12 @@
 import { createBrowserRouter, Navigate } from 'react-router'
+import { GestaoCategorias, GestaoUsuarios, HistoricoModeracao } from '../../modules/admin'
 import { Cadastro, Login } from '../../modules/auth'
 import { Inicio, ResultadosBusca } from '../../modules/busca'
 import { Favoritos } from '../../modules/favorito'
 import { EditarPerfil, PerfilPublico } from '../../modules/prestador'
 import { MeusPedidos, SolicitacoesRecebidas } from '../../modules/solicitacao'
 import { MinhaConta } from '../../modules/usuario'
+import { LayoutAdmin } from '../layouts/LayoutAdmin/LayoutAdmin'
 import { LayoutAutenticacao } from '../layouts/LayoutAutenticacao/LayoutAutenticacao'
 import { LayoutPublico } from '../layouts/LayoutPublico/LayoutPublico'
 import { RotaPorPerfil } from './RotaPorPerfil'
@@ -34,6 +36,20 @@ export const router = createBrowserRouter([
             children: [
               { path: '/prestador/perfil', element: <EditarPerfil /> },
               { path: '/prestador/solicitacoes', element: <SolicitacoesRecebidas /> },
+            ],
+          },
+          {
+            element: <RotaPorPerfil perfis={['ADMINISTRADOR']} />,
+            children: [
+              {
+                element: <LayoutAdmin />,
+                children: [
+                  { path: '/admin', element: <Navigate to="/admin/usuarios" replace /> },
+                  { path: '/admin/usuarios', element: <GestaoUsuarios /> },
+                  { path: '/admin/categorias', element: <GestaoCategorias /> },
+                  { path: '/admin/moderacao', element: <HistoricoModeracao /> },
+                ],
+              },
             ],
           },
         ],
