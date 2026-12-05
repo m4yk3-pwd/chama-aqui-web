@@ -1,12 +1,24 @@
 import { Typography } from '@mui/material'
 import { alpha, styled } from '@mui/material/styles'
 import { Link } from 'react-router'
+import ilustracaoBairro from '../../../../assets/brand/ChamaAqui_bairro_por_do_sol.svg'
 
-export const Hero = styled('section')(({ theme }) => ({
-  backgroundColor: theme.palette.background.dark,
-  backgroundImage: `linear-gradient(160deg, ${theme.palette.secondary.dark} 0%, ${theme.palette.secondary.main} 55%, ${theme.palette.primary.dark} 100%)`,
-  color: theme.palette.secondary.contrastText,
-}))
+export const Hero = styled('section')(({ theme }) => {
+  const sombra = theme.palette.secondary.dark
+  return {
+    backgroundColor: sombra,
+    backgroundImage: `linear-gradient(180deg, ${alpha(sombra, 0.6)} 0%, ${alpha(sombra, 0.4)} 50%, ${alpha(sombra, 0)} 75%), url(${ilustracaoBairro})`,
+    backgroundSize: `100% 100%, auto ${theme.sizes.alturaIlustracaoHero}px`,
+    backgroundPosition: '0 0, 62% bottom',
+    backgroundRepeat: 'no-repeat',
+    color: theme.palette.secondary.contrastText,
+    [theme.breakpoints.up('md')]: {
+      backgroundImage: `linear-gradient(90deg, ${alpha(sombra, 0.9)} 0%, ${alpha(sombra, 0.55)} 30%, ${alpha(sombra, 0)} 55%), url(${ilustracaoBairro})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center bottom',
+    },
+  }
+})
 
 export const ConteudoHero = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -15,8 +27,10 @@ export const ConteudoHero = styled('div')(({ theme }) => ({
   maxWidth: theme.sizes.containerMaxWidth,
   margin: '0 auto',
   padding: theme.spacing(theme.space.xl, theme.space.md),
+  paddingBottom: theme.sizes.respiroIlustracaoHero,
   [theme.breakpoints.up('md')]: {
     padding: theme.spacing(theme.space.xxxl, theme.space.lg),
+    paddingBottom: theme.sizes.respiroIlustracaoHeroDesktop,
   },
 }))
 
