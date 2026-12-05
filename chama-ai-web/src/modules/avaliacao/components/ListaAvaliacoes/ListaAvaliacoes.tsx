@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
 import { AvatarIniciais } from '../../../../shared/components/AvatarIniciais/AvatarIniciais'
 import { formatarData } from '../../../../shared/utils/formatacao'
 import type { Avaliacao } from '../../types'
 import { EstrelasNota } from '../EstrelasNota/EstrelasNota'
 import {
+  AcoesAvaliacao,
   Autor,
   Cabecalho,
   Comentario,
@@ -16,9 +18,10 @@ import {
 
 interface ListaAvaliacoesProps {
   avaliacoes: Avaliacao[]
+  acoes?: (avaliacao: Avaliacao) => ReactNode
 }
 
-export function ListaAvaliacoes({ avaliacoes }: ListaAvaliacoesProps) {
+export function ListaAvaliacoes({ avaliacoes, acoes }: ListaAvaliacoesProps) {
   return (
     <Lista>
       {avaliacoes.map((avaliacao) => (
@@ -39,6 +42,7 @@ export function ListaAvaliacoes({ avaliacoes }: ListaAvaliacoesProps) {
           </Cabecalho>
           {avaliacao.servicoTitulo && <Servico variant="caption">{avaliacao.servicoTitulo}</Servico>}
           {avaliacao.comentario && <Comentario variant="body2">{avaliacao.comentario}</Comentario>}
+          {acoes && <AcoesAvaliacao>{acoes(avaliacao)}</AcoesAvaliacao>}
         </Item>
       ))}
     </Lista>

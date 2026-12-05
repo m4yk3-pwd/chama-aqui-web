@@ -7,6 +7,7 @@ import { EstadoVazio } from '../../../../shared/components/EstadoVazio/EstadoVaz
 import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarregando/IndicadorCarregando'
 import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { Icon } from '../../../../theme'
+import { BotaoModeracao } from '../../../admin'
 import { useAuth } from '../../../auth'
 import { ListaAvaliacoes, useAvaliacoesPrestador } from '../../../avaliacao'
 import { BotaoFavorito } from '../../../favorito'
@@ -39,6 +40,7 @@ export function PerfilPublico() {
   const aba: Aba = ABAS.find((opcao) => opcao === parametros.get('aba')) ?? 'sobre'
   const temHistorico = location.key !== 'default'
   const podeSolicitar = !usuario || usuario.perfil === 'CLIENTE'
+  const ehAdministrador = usuario?.perfil === 'ADMINISTRADOR'
   const servicoSolicitado = parametros.get(PARAMETRO_SOLICITAR)
   const dialogoAberto = servicoSolicitado !== null && usuario?.perfil === 'CLIENTE'
 
@@ -142,7 +144,21 @@ export function PerfilPublico() {
           }
           return (
             <>
-              <ListaAvaliacoes avaliacoes={avaliacoes.data.content} />
+              <ListaAvaliacoes
+                avaliacoes={avaliacoes.data.content}
+                acoes={
+                  ehAdministrador
+                    ? (avaliacao) => (
+                        <BotaoModeracao
+                          conteudo="AVALIACAO"
+                          id={avaliacao.id}
+                          acao="REMOVER"
+                          descricaoAlvo={`Avaliação de ${avaliacao.autor}`}
+                        />
+                      )
+                    : undefined
+                }
+              />
               <Paginacao
                 pagina={avaliacoes.data.page.number}
                 totalPaginas={avaliacoes.data.page.totalPages}
@@ -171,17 +187,26 @@ export function PerfilPublico() {
         <CabecalhoPerfil
           perfil={dados}
           acao={
-            podeSolicitar && (
-              <>
-                <BotaoSolicitar
-                  size="large"
-                  onClick={() => abrirSolicitacao()}
-                  startIcon={<Icon name="mensagem" size="sm" />}
-                >
-                  Solicitar serviço
-                </BotaoSolicitar>
-                <BotaoFavorito prestadorId={dados.id} nomeProfissional={dados.nomeProfissional} />
-              </>
+            ehAdministrador ? (
+              <BotaoModeracao
+                conteudo="PRESTADOR"
+                id={dados.id}
+                acao="REMOVER"
+                descricaoAlvo={dados.nomeProfissional}
+              />
+            ) : (
+              podeSolicitar && (
+                <>
+                  <BotaoSolicitar
+                    size="large"
+                    onClick={() => abrirSolicitacao()}
+                    startIcon={<Icon name="mensagem" size="sm" />}
+                  >
+                    Solicitar serviço
+                  </BotaoSolicitar>
+                  <BotaoFavorito prestadorId={dados.id} nomeProfissional={dados.nomeProfissional} />
+                </>
+              )
             )
           }
         />

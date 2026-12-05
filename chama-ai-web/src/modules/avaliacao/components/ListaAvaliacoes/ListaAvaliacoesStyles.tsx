@@ -59,3 +59,10 @@ export const Comentario = styled(Typography)(({ theme }) => ({
   whiteSpace: 'pre-line',
   overflowWrap: 'anywhere',
 }))
+
+export const AcoesAvaliacao = styled('div')(({ theme }) => ({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  paddingTop: theme.spacing(theme.space.xs),
+  borderTop: `1px solid ${theme.palette.divider}`,
+}))
