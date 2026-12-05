@@ -1,5 +1,11 @@
 import {
   ArrowRight,
+  Ban,
+  History,
+  Pencil,
+  RotateCcw,
+  Shield,
+  UserCheck,
   ExternalLink,
   Eye,
   EyeOff,
@@ -117,6 +123,13 @@ export const icons = {
   enviarFoto: ImageUp,
   excluir: Trash2,
   adicionar: Plus,
+  editar: Pencil,
+  administracao: Shield,
+  usuarios: Users,
+  suspender: Ban,
+  reativar: UserCheck,
+  restaurar: RotateCcw,
+  historico: History,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;

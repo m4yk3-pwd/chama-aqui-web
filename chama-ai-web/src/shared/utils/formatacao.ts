@@ -39,3 +39,9 @@ export function formatarTelefone(telefone: string) {
   }
   return telefone
 }
+
+const formatadorDataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+export function formatarDataHora(dataIso: string) {
+  return formatadorDataHora.format(new Date(dataIso))
+}
