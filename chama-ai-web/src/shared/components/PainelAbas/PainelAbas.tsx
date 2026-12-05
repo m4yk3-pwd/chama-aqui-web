@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { Tab, Tabs } from '@mui/material'
-import { AreaAbas, PainelAba } from './AbasSolicitacoesStyles'
+import { AreaAbas, PainelAba } from './PainelAbasStyles'
 
 interface OpcaoAba {
   valor: string
   rotulo: string
 }
 
-interface AbasSolicitacoesProps {
+interface PainelAbasProps {
   abas: readonly OpcaoAba[]
   valor: string
   rotulo: string
@@ -17,7 +17,7 @@ interface AbasSolicitacoesProps {
   children: ReactNode
 }
 
-export function AbasSolicitacoes({
+export function PainelAbas({
   abas,
   valor,
   rotulo,
@@ -25,7 +25,7 @@ export function AbasSolicitacoes({
   esmaecido,
   aoMudar,
   children,
-}: AbasSolicitacoesProps) {
+}: PainelAbasProps) {
   return (
     <>
       <AreaAbas>

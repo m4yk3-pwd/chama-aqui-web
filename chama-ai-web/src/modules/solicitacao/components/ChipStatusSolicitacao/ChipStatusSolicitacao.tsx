@@ -1,6 +1,6 @@
-import { Icon, type IconName } from '../../../../theme'
+import { SeloStatus, type TomStatus } from '../../../../shared/components/SeloStatus/SeloStatus'
+import type { IconName } from '../../../../theme'
 import { ROTULO_STATUS_SOLICITACAO, type StatusSolicitacao } from '../../types'
-import { Selo, type TomStatus } from './ChipStatusSolicitacaoStyles'
 
 const APARENCIA: Record<StatusSolicitacao, { tom: TomStatus; icone: IconName }> = {
   SOLICITADA: { tom: 'pendente', icone: 'horario' },
@@ -15,12 +15,5 @@ interface ChipStatusSolicitacaoProps {
 export function ChipStatusSolicitacao({ status }: ChipStatusSolicitacaoProps) {
   const { tom, icone } = APARENCIA[status]
 
-  return (
-    <Selo
-      tom={tom}
-      size="small"
-      icon={<Icon name={icone} size="sm" />}
-      label={ROTULO_STATUS_SOLICITACAO[status]}
-    />
-  )
+  return <SeloStatus tom={tom} icone={icone} rotulo={ROTULO_STATUS_SOLICITACAO[status]} />
 }

@@ -10,10 +10,10 @@ import { useNotificacao } from '../../../../shared/hooks/useNotificacao'
 import { formatarData } from '../../../../shared/utils/formatacao'
 import { DialogoAvaliacao, useCriarAvaliacao, type AvaliacaoFormulario } from '../../../avaliacao'
 import { Icon } from '../../../../theme'
-import { AbasSolicitacoes } from '../../components/AbasSolicitacoes/AbasSolicitacoes'
+import { PainelAbas } from '../../../../shared/components/PainelAbas/PainelAbas'
 import { CardSolicitacao } from '../../components/CardSolicitacao/CardSolicitacao'
 import { DialogoCancelamento } from '../../components/DialogoCancelamento/DialogoCancelamento'
-import { useAbaPaginada } from '../../hooks/useAbaPaginada'
+import { useAbaPaginada } from '../../../../shared/hooks/useAbaPaginada'
 import { useCancelarSolicitacao } from '../../hooks/useCancelarSolicitacao'
 import { useSolicitacoesEnviadas } from '../../hooks/useSolicitacoesEnviadas'
 import type { CancelamentoFormulario } from '../../schemas/cancelamentoSchema'
@@ -189,7 +189,7 @@ export function MeusPedidos() {
         Meus pedidos
       </Titulo>
 
-      <AbasSolicitacoes
+      <PainelAbas
         abas={ABAS}
         valor={aba.valor}
         rotulo="Situação dos pedidos"
@@ -198,7 +198,7 @@ export function MeusPedidos() {
         aoMudar={mudarAba}
       >
         {conteudo()}
-      </AbasSolicitacoes>
+      </PainelAbas>
 
       {cancelamento && (
         <DialogoCancelamento

@@ -8,9 +8,9 @@ import { IndicadorCarregando } from '../../../../shared/components/IndicadorCarr
 import { Paginacao } from '../../../../shared/components/Paginacao/Paginacao'
 import { useNotificacao } from '../../../../shared/hooks/useNotificacao'
 import { Icon } from '../../../../theme'
-import { AbasSolicitacoes } from '../../components/AbasSolicitacoes/AbasSolicitacoes'
+import { PainelAbas } from '../../../../shared/components/PainelAbas/PainelAbas'
 import { CardSolicitacao } from '../../components/CardSolicitacao/CardSolicitacao'
-import { useAbaPaginada } from '../../hooks/useAbaPaginada'
+import { useAbaPaginada } from '../../../../shared/hooks/useAbaPaginada'
 import { useConcluirSolicitacao } from '../../hooks/useConcluirSolicitacao'
 import { useSolicitacoesRecebidas } from '../../hooks/useSolicitacoesRecebidas'
 import type { Solicitacao, StatusSolicitacao } from '../../types'
@@ -135,7 +135,7 @@ export function SolicitacoesRecebidas() {
         Solicitações recebidas
       </Titulo>
 
-      <AbasSolicitacoes
+      <PainelAbas
         abas={ABAS}
         valor={aba.valor}
         rotulo="Situação das solicitações"
@@ -144,7 +144,7 @@ export function SolicitacoesRecebidas() {
         aoMudar={mudarAba}
       >
         {conteudo()}
-      </AbasSolicitacoes>
+      </PainelAbas>
 
       {conclusao && (
         <DialogoConfirmacao
