@@ -219,7 +219,6 @@ A documentação completa dos endpoints fica no Swagger da API: `http://localhos
 - Ações destrutivas pedem **confirmação**, e o feedback de sucesso e erro é dado por uma notificação central.
 - Formulários com **react-hook-form + zod**, com as mesmas regras de validação da API.
 
-Mais detalhes das convenções estão em [`CLAUDE.md`](CLAUDE.md).
 
 ## Fora do escopo desta versão
 Recuperação de senha por e-mail, chat interno, notificações, painel com relatórios do administrador, visualização em mapa, agenda com reserva de horário e pagamento online.
