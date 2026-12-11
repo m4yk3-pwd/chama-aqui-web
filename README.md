@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/brand/ChamaAqui_logo.svg" alt="ChamaAqui" width="240" />
+  <img src="chama-ai-web/src/assets/brand/ChamaAqui_logo.svg" alt="ChamaAqui" width="240" />
 </p>
 
 # ChamaAqui Web
